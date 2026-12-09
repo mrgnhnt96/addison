@@ -1,0 +1,137 @@
+# The site file
+
+One file in each website's repo records what Addison has set up for that site:
+`docs/marketing/promotion.md`. Every job reads it first and fills in its part when it's done, so
+a later session (or a different agent) knows what exists without logging in anywhere.
+
+- `addison init --dir <repo> --site https://<domain> --kind local-service|product [--area "<area>"]`
+  writes it if it's missing, then checks it. It never overwrites an existing file.
+- `addison check --dir <repo>` checks it and writes nothing.
+
+Both exit 0 when the file is valid (pending items are fine) and 1 when it has errors. Add
+`--skip-store` to leave out the midna secret-store lookup.
+
+## Shape
+
+YAML front matter between two `---` lines, then free markdown notes:
+
+```markdown
+---
+addison: 1
+site: https://thealleyway.info
+kind: local-service
+area: "Phoenix metro, AZ"
+google_cloud_project: alleyway-site
+analytics:
+  property: 412345678
+  measurement_id: G-AB12CD34EF
+  conversions: [generate_lead]
+search_console: sc-domain:thealleyway.info
+bing:
+  imported: true
+listing:
+  profile: 12345678901234567890
+  api_access: false
+short_links: src/go-links.json
+secrets:
+  cloudflare: CLOUDFLARE_API_TOKEN
+  indexnow: INDEXNOW_KEY
+  bing_webmaster: BING_WEBMASTER_API_KEY
+waiting_on_owner:
+  - Verify the Business Profile by video
+---
+
+# Promotion notes for thealleyway.info
+
+Anything worth knowing next time: decisions, what was tried, lessons from the owner.
+```
+
+The front matter is the machine part: `addison check` rejects any field it doesn't know, so a
+typo can't hide. The notes are for people and agents and aren't checked, except for secret
+values (below).
+
+For a product site the same file drops `area` and `listing`, and its key event is usually
+`sign_up`:
+
+```yaml
+addison: 1
+site: https://picto.dev
+kind: product
+analytics:
+  property: TODO
+  measurement_id: TODO
+  conversions: [sign_up]
+search_console: sc-domain:picto.dev
+```
+
+## TODO, pending and missing
+
+- **`TODO`** in any text field means "not known yet". `check` lists it as *pending*, not an
+  error. `init` writes TODO for everything a later job fills in.
+- **Pending** lines are the list of what's left. A `false` in `bing.imported` or
+  `listing.api_access`, a `short_links` file that isn't in the repo yet, and a named secret that
+  isn't in the midna store are pending too.
+- **A missing optional block** means the site doesn't use it. Leave out `listing` for a site with
+  no business listing; don't write it with TODOs.
+- **Errors** mean the file is wrong, and no job runs on it until they're fixed.
+
+## Fields
+
+| Field | Required | Value | Checked |
+|---|---|---|---|
+| `addison` | yes | Schema version: `1` | Any other number is an error |
+| `site` | yes | The site's https origin, such as `https://thealleyway.info` | https only, no path, query, fragment, port or user |
+| `kind` | yes | `local-service` (a business that serves an area, with a Google Business Profile) or `product` | Only these two |
+| `area` | for local-service | Where the business serves, in the words a customer uses: `"Phoenix metro, AZ"` | Missing on local-service, or empty, is an error |
+| `google_cloud_project` | no | Id of the Google Cloud project the site's APIs are enabled in | 6–30 lowercase letters, digits and hyphens, starting with a letter |
+| `analytics.property` | with `analytics` | GA4 property id, digits only | 6–12 digits |
+| `analytics.measurement_id` | with `analytics` | GA4 web stream's measurement id | `G-` then 6–12 capitals or digits |
+| `analytics.conversions` | with `analytics` | Key events: `generate_lead` for a booking request, `sign_up` for a product | At least one; GA4 event names (a letter, then up to 39 letters, digits or `_`); not starting `firebase_`, `google_` or `ga_` |
+| `search_console` | no | `sc-domain:<domain>` for a domain property (preferred), or a URL prefix ending in `/` | Must cover the site's host; `sc-domain:example.com` covers `www.example.com` |
+| `bing.imported` | with `bing` | `true` once the site is imported into Bing Webmaster Tools | `false` is pending |
+| `listing.profile` | with `listing` | Google Business Profile location id | Only on a local-service site |
+| `listing.api_access` | with `listing` | `true` once Google grants Business Profile API access | `false` is pending |
+| `short_links` | no | Path, relative to the repo root, of the file that lists the `/go/` short links | Inside the repo; pending until the file exists |
+| `secrets` | no | What each secret is for, mapped to its midna secret name (below) | Names only |
+| `waiting_on_owner` | no | What's blocked on the owner, in the order it unblocks work | No empty items |
+
+Ids may be written bare (`property: 412345678`) or quoted.
+
+## Secrets
+
+The site file holds **names of midna secrets, never their values**. A command that needs a key
+runs under `midna secret exec NAME -- <command>`, which sets `$NAME` for that command only.
+
+| Purpose | Default name | What it's for |
+|---|---|---|
+| `cloudflare` | `CLOUDFLARE_API_TOKEN` | DNS records (site verification) and the short-link worker. Token scoped to the one zone: DNS Edit, Workers Scripts and Routes Edit |
+| `indexnow` | `INDEXNOW_KEY` | The IndexNow key. The site also serves it as a text file at its root, which is public by design; the store holds it so commands can read it |
+| `bing_webmaster` | `BING_WEBMASTER_API_KEY` | Bing Webmaster Tools API: sitemap submission and stats |
+| `pagespeed` | `PAGESPEED_API_KEY` | PageSpeed Insights API, for audits past the keyless quota |
+| `business_profile` | `BUSINESS_PROFILE_TOKEN` | Business Profile API, once access is granted |
+
+Google Analytics and Search Console have no entry: the report reads them with the owner's
+read-only `gcloud auth application-default login`, so no key is stored.
+
+midna secrets belong to a project (the folder they were saved in) unless saved with `--global`.
+`check` runs `midna secret list` in the website repo and lists every named secret it doesn't find
+there as pending. It never reads a value.
+
+### Values are refused
+
+`check` scans the whole file, notes included, for anything that looks like a secret's value:
+a masked `[secret:NAME]`, private keys and service-account key files, Google API keys and
+tokens, `sk-` keys, Stripe, GitHub and Slack tokens, and any run of 32 or more characters that
+mixes capitals, small letters and digits. Each is an error naming the line and the kind of
+value; the value itself is never printed, and messages that would quote it show `‹hidden›`
+instead. A secret name must be UPPER_SNAKE_CASE, so a value pasted into `secrets` is an error
+too.
+
+If a value was ever written to the file, removing it isn't enough: it's in git history. Treat it
+as leaked, have the owner revoke it, and save the new one with `<command> | midna secret save NAME`.
+
+## Growing the schema
+
+A job that needs a new field adds it to `cli/src/site_file.rs`, to the table above, and to
+`addison init`'s template when every new site needs it. Adding an optional field keeps
+`addison: 1`; renaming or removing one, or changing what a value means, raises the version.

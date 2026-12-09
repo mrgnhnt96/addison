@@ -1,0 +1,22 @@
+[package]
+name = "addison"
+version = "0.1.0"
+edition = "2024"
+description = "Sets up and reports on a live website's promotion: the site file, and the jobs that repeat"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "addison"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,6 +1,11 @@
 mod audit;
 mod check;
+mod dns;
+mod google;
+mod http;
 mod init;
+mod job;
+mod ping;
 mod secrets;
 mod site_file;
 
@@ -27,6 +32,12 @@ enum Command {
     Check(check::Args),
     /// Fetch the live site like a crawler and list what's missing, ranked, each gap marked addison, beedle or owner. Exits 1 only when the audit can't start
     Audit(audit::Args),
+    /// Add the Google site-verification TXT record through Cloudflare. Safe to re-run.
+    /// Run under `midna secret exec CLOUDFLARE_API_TOKEN -- …` in the website repo
+    Dns(dns::Args),
+    /// Submit the sitemap to Search Console and tell IndexNow about new, changed and gone
+    /// addresses. Run under `midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- …` in the website repo
+    Ping(ping::Args),
 }
 
 fn main() -> ExitCode {
@@ -34,6 +45,8 @@ fn main() -> ExitCode {
         Command::Init(args) => init::run(args),
         Command::Check(args) => check::run(args),
         Command::Audit(args) => audit::run(args),
+        Command::Dns(args) => dns::run(args),
+        Command::Ping(args) => ping::run(args),
     };
     ExitCode::from(code)
 }

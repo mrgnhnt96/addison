@@ -107,9 +107,9 @@ runs under `midna secret exec NAME -- <command>`, which sets `$NAME` for that co
 
 | Purpose | Default name | What it's for |
 |---|---|---|
-| `google` | `GOOGLE_ADC` | The site's Google login (an application-default credentials file) that borrows `robot_account`. Addison asks for read-only analytics and Search Console scopes with it |
+| `google` | `GOOGLE_ADC` | The site's Google login (an application-default credentials file) that borrows `robot_account`. Addison asks for read-only analytics and Search Console scopes with it, and for Search Console's read-write scope only to submit the sitemap (`addison ping`) |
 | `cloudflare` | `CLOUDFLARE_API_TOKEN` | DNS records (site verification) and the short-link worker. Token scoped to the one zone: DNS Edit, Workers Scripts and Routes Edit |
-| `indexnow` | `INDEXNOW_KEY` | The IndexNow key. The site also serves it as a text file at its root, which is public by design; the store holds it so commands can read it |
+| `indexnow` | `INDEXNOW_KEY` | The IndexNow key. The site also serves it at `/<key>.txt`, which is public by design; the store holds it so commands can read it. `addison ping` checks that file before it sends anything |
 | `bing_webmaster` | `BING_WEBMASTER_API_KEY` | Bing Webmaster Tools API: sitemap submission and stats |
 | `pagespeed` | `PAGESPEED_API_KEY` | PageSpeed Insights API, for audits past the keyless quota |
 | `business_profile` | `BUSINESS_PROFILE_TOKEN` | Business Profile API, once access is granted |
@@ -139,8 +139,9 @@ it up, once per website:
    rm -rf "$d"
    ```
 
-3. The owner adds the robot's email as a Viewer on the analytics property and as a user in
-   Search Console. Until then, both are in `waiting_on_owner`.
+3. The owner adds the robot's email as a Viewer on the analytics property and as a Full user in
+   Search Console (a Restricted user can read reports but can't submit the sitemap). Until
+   then, both are in `waiting_on_owner`.
 
 The owner has to pick the Google account that has the Token Creator role; any other account gets
 `iam.serviceAccounts.getAccessToken` denied when the robot's token is asked for.

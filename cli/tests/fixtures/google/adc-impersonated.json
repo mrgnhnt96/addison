@@ -1,0 +1,13 @@
+{
+  "delegates": [],
+  "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/addison@alleyway-site.iam.gserviceaccount.com:generateAccessToken",
+  "source_credentials": {
+    "account": "",
+    "client_id": "000000000000-test.apps.googleusercontent.com",
+    "client_secret": "test-client-secret",
+    "refresh_token": "1//test-refresh",
+    "type": "authorized_user",
+    "universe_domain": "googleapis.com"
+  },
+  "type": "impersonated_service_account"
+}

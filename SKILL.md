@@ -94,11 +94,21 @@ Wording and page checks go to beedle's reviewer; don't repeat them.
 
 ### 3. Search: once the domain's DNS can be edited
 
-- `addison dns` adds Google's site-verification TXT record through the Cloudflare API.
-- In Chrome: add the Search Console domain property and import the site into Bing Webmaster
-  Tools. Set `search_console` and `bing.imported`.
-- `addison ping` submits the sitemap and sends IndexNow notices for new and changed pages, after
-  every release.
+Both commands run in the website repo's own terminal, since midna only lends a project's secrets
+to that project. Each says what it would do with `--dry-run` first.
+
+- In Chrome: start the Search Console domain property and copy the TXT value it shows. Then
+  `midna secret exec CLOUDFLARE_API_TOKEN -- addison dns --dir . --token google-site-verification=…`
+  adds the record on the domain through the Cloudflare API. It changes the live domain, so show
+  the owner the `--dry-run` and wait for their OK. Rerunning it changes nothing once the record
+  is there. Press Verify in Chrome, set `search_console`, and import the site into Bing
+  Webmaster Tools (`bing.imported`).
+- After every release, `midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- addison ping --dir .`
+  submits the sitemap to Search Console as the robot account and sends IndexNow (Bing and the
+  engines that share its notices) the addresses that are new, changed or gone since the last
+  ping. What was sent is kept in `docs/marketing/indexnow-sent.json`; commit it with the site.
+  Search Console is skipped until the site file names a Google login. `--url` sends one address
+  again; `--all` sends every one.
 
 ### 4. Listing: local-service sites only
 

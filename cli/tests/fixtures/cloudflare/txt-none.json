@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "id": "5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b",
+      "name": "thealleyway.info",
+      "type": "TXT",
+      "content": "\"v=spf1 include:_spf.google.com ~all\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-12-02T20:41:40.104553Z",
+      "modified_on": "2026-12-02T20:41:40.104553Z"
+    }
+  ],
+  "result_info": {"page": 1, "per_page": 100, "count": 1, "total_count": 1, "total_pages": 1},
+  "success": true,
+  "errors": [],
+  "messages": []
+}

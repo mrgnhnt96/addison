@@ -1,3 +1,4 @@
+mod ai_check;
 mod audit;
 mod check;
 mod dns;
@@ -43,6 +44,10 @@ enum Command {
     /// each against the week before, as JSON. Read-only. Run under
     /// `midna secret exec GOOGLE_ADC -- …` in the website repo. Exits 1 when a part fails
     Report(report::Args),
+    /// Keep the monthly AI check: which businesses ChatGPT, Claude, Perplexity and Gemini name
+    /// for the site's questions and which pages they cite, one file a month in
+    /// docs/marketing/ai-check/. Nothing here reaches the web
+    AiCheck(ai_check::Args),
 }
 
 fn main() -> ExitCode {
@@ -53,6 +58,7 @@ fn main() -> ExitCode {
         Command::Dns(args) => dns::run(args),
         Command::Ping(args) => ping::run(args),
         Command::Report(args) => report::run(args),
+        Command::AiCheck(args) => ai_check::run(args),
     };
     ExitCode::from(code)
 }

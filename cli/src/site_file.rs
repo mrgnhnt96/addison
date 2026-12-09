@@ -237,7 +237,7 @@ fn yaml_error(err: &serde_yaml_ng::Error) -> Finding {
     }
 }
 
-fn is_todo(value: &str) -> bool {
+pub fn is_todo(value: &str) -> bool {
     value.trim() == TODO
 }
 

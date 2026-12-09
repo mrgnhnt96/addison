@@ -11,10 +11,11 @@ First site it serves: The Alleyway (thealleyway.info).
 - [INSTALL.md](INSTALL.md): putting the skill and the `addison` CLI in place
 - [reference/site-file.md](reference/site-file.md): the per-site file, `docs/marketing/promotion.md`
 - [reference/link-tags.md](reference/link-tags.md): how links are tagged, short links and saved sources
-- [cli/](cli/): the `addison` CLI (`init`, `check`), for the work that repeats
+- [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`), for the work that repeats
 
 ```
 cargo install --path cli
 addison init --dir <website-repo> --site https://example.com --kind product
 addison check --dir <website-repo>
+addison audit --dir <website-repo>
 ```

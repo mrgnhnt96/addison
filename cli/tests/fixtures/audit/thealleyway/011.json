@@ -1,0 +1,21 @@
+{
+ "loadingExperience": {},
+ "lighthouseResult": {
+  "categories": {
+   "performance": {
+    "score": 0.93
+   }
+  },
+  "audits": {
+   "largest-contentful-paint": {
+    "numericValue": 1180.0
+   },
+   "cumulative-layout-shift": {
+    "numericValue": 0.04
+   },
+   "total-blocking-time": {
+    "numericValue": 40.0
+   }
+  }
+ }
+}

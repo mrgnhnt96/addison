@@ -15,7 +15,7 @@ First site it serves: The Alleyway (thealleyway.info).
 - [reference/listing-pack.md](reference/listing-pack.md): the one text-and-photo pack every business listing copies
 - [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`), for the work that repeats
 
-```
+```sh
 cargo install --path cli
 addison init --dir <website-repo> --site https://example.com --kind product
 addison check --dir <website-repo>

@@ -3,8 +3,14 @@
 The one-time console work Addison does in Chrome, with the owner signed in: the analytics
 property, Search Console, Bing Webmaster Tools, the Google Business Profile and Keyword Planner
 counts. Each step says where to click, what waits for the owner's OK, what to write in the site
-file, and the check to run afterwards. Do the steps in the order below: each one needs the one
-before it.
+file, and the check to run afterwards. Do the steps in the order below; the table says what
+each one needs first.
+
+Contents: [Working in Chrome](#working-in-chrome) ·
+[Order and checks](#order-and-checks-at-a-glance) · [1. Analytics](#1-analytics-ga4) ·
+[2. Search Console](#2-search-console) · [3. Bing](#3-bing-webmaster-tools) ·
+[4. Business Profile](#4-business-profile) ·
+[5. Keyword Planner](#5-keyword-planner-search-counts) · [When it's done](#when-its-done)
 
 Consoles move their buttons around. The labels here were read from Google's and Bing's help
 pages in December 2026. When a page doesn't match, find the button by the words on it, and if
@@ -31,15 +37,16 @@ known.
   copies it and saves it with `pbpaste | midna secret save <NAME>` in the website repo's
   terminal.
 - Commands below run in the website repo's own terminal, since midna only lends a project's
-  secrets to that project. A command that `addison --help` doesn't list isn't built yet: say so,
-  and use the Chrome stand-in the step gives.
+  secrets to that project. A command that `addison --help` doesn't list isn't built yet: say so
+  and stop at that step, as SKILL.md says, rather than doing its work by hand. Only a check has
+  a stand-in, which the step gives.
 
 ## Order and checks at a glance
 
 | Step | Needs first | Fills in the site file | Check |
 |---|---|---|---|
 | [1. Analytics](#1-analytics-ga4) | The owner signed in to Google | `analytics` | `addison check`, then `addison audit` once the tag is live |
-| [2. Search Console](#2-search-console) | A Cloudflare token for the domain | `search_console` | `addison dns`, then `addison ping --skip-indexnow` |
+| [2. Search Console](#2-search-console) | A Cloudflare token for the domain; `addison dns` and `addison ping` built | `search_console` | `addison dns`, then `addison ping --skip-indexnow` |
 | [3. Bing Webmaster Tools](#3-bing-webmaster-tools) | Step 2 verified | `bing.imported` | `addison check`, `addison ping --skip-google` |
 | [4. Business Profile](#4-business-profile) | The listing pack; local-service sites only | `listing.profile` | `addison check`, `addison audit` |
 | [5. Keyword Planner](#5-keyword-planner-search-counts) | Search phrases in beedle's page brief | Nothing: counts go in the page brief | None in the CLI |
@@ -112,7 +119,7 @@ Analytics' default channels miss both. The rules are in
 3. **Add new channel**, name `AI assistants`. **Add condition group**: *Source*, **matches
    regex**:
 
-   ```
+   ```text
    (.*\.)?(chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)
    ```
 
@@ -125,7 +132,7 @@ A standard property has room for two custom groups. They apply to past data too.
 
 ### The robot account can read it
 
-If the site file names a `robot_account`, it needs Viewer on the property for the weekly
+If the site file's `robot_account` is set (not `TODO`), the robot needs Viewer on the property for the weekly
 report.
 
 1. **Admin**, **Property access management**, **+**, **Add users**.
@@ -164,7 +171,7 @@ property: it covers `www.` and every page under the domain.
 4. Back in Chrome, **Verify**. If it fails, the record hasn't spread yet: pick **Verify later**,
    wait a few minutes and try again from the property's **Settings**, **Ownership verification**.
 5. Write `search_console: sc-domain:<domain>` into the site file.
-6. If the site file names a `robot_account`: **Settings**, **Users and permissions**, **Add
+6. If the site file's `robot_account` is set (not `TODO`): **Settings**, **Users and permissions**, **Add
    user**, the robot's email, permission **Full** (a Restricted user can't submit sitemaps).
    **The owner's OK**, then **Add**. Take it off `waiting_on_owner`.
 7. Submit the sitemap with the CLI rather than in the console, so later releases do the same:
@@ -227,8 +234,7 @@ verification and approves anything that publishes.
 6. Verification (video, phone, email or postcard, whichever Google offers) is the owner's.
    Put it on `waiting_on_owner` until it's done.
 7. Once it's verified, fill in the rest from the pack: hours, services, description and photos.
-   Each **Save** that publishes to the live profile waits for the owner's OK; one OK can cover
-   the whole pack if the owner says so.
+   Each **Save** that publishes to the live profile waits for the owner's OK.
 8. The profile's id: **Business Profile settings**, **Advanced settings**, **Business Profile
    ID**. Write it into the site file as `listing.profile`. Leave `listing.api_access: false`;
    asking for API access waits 60 days after verification.
@@ -238,7 +244,8 @@ verification and approves anything that publishes.
 - `addison check --dir .` has no errors and no pending `listing.profile`.
 - `addison audit --dir . --skip-speed` shows no *short links* gap (so `/go/gbp` forwards to its
   tagged address) and no gap about LocalBusiness structured data, which Google matches the
-  profile against.
+  profile against. Until `audit` is built: open `https://<domain>/go/gbp` in a new tab and
+  check it lands on the address with `utm_source=google`.
 - The profile only shows in Search and Maps after verification; search for the business's name
   in a new tab to see it.
 

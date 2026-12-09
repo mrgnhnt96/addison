@@ -1,0 +1,13 @@
+User-Agent: *
+Allow: /
+Disallow: /events
+Disallow: /booths
+Disallow: /galleries
+Disallow: /alerts
+Disallow: /pair
+Disallow: /bookings
+Disallow: /g/
+Disallow: /s/
+Disallow: /stop/
+
+Sitemap: https://thealleyway.info/sitemap.xml

@@ -45,8 +45,10 @@ address. Because the forwarding lives on the domain (served through Cloudflare),
 change without reprinting a sign or a card.
 
 The list of short links is a file in the website repo; the site file's `short_links` field says
-where. Each entry is the short path and the full tagged address it forwards to. `addison audit`
-checks that every short link answers with a redirect to a tagged address on the site.
+where: a JSON object of short path to the full tagged address it forwards to, such as
+`{"/go/sign": "https://example.com/?utm_source=booth-sign&utm_medium=qr&utm_campaign=events"}`.
+`addison audit` checks that every short link answers with a redirect to the address in the list,
+and that the address has `utm_source` and `utm_medium`.
 
 ## What's saved with each booking
 

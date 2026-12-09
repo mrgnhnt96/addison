@@ -67,6 +67,21 @@ search bots), sitemap, titles, structured data, the analytics tag, redirects and
 and desktop. It writes a ranked list of gaps, each marked **addison**, **beedle** or **owner**.
 Wording and page checks go to beedle's reviewer; don't repeat them.
 
+- `addison audit --dir <website-repo>` takes the site, its kind, the analytics id, the short-link
+  list and the PageSpeed secret's name from the site file. Without one, give `--site` and
+  `--kind`. `--json` prints the same report for a script; `--skip-speed` leaves PageSpeed out.
+- It reads the home page and up to `--max-pages` (30) pages from the sitemap, and asks
+  PageSpeed about the home page. PageSpeed needs no key, but the keyless quota is shared and
+  runs out. When it has, speed shows as a note. To use the site's own key, run it as
+  `midna secret exec PAGESPEED_API_KEY -- addison audit --dir <website-repo>` (the name the site
+  file gives under `secrets.pagespeed`).
+- **addison** gaps are this skill's jobs below. Hand **beedle** gaps to beedle with the gap as
+  the request. Put **owner** gaps in the site file's `waiting_on_owner` and tell the owner. A
+  blocked AI training crawler is a note, not a gap: that's the owner's choice.
+- It exits 1 only when it can't start (no site, or a site file `addison check` rejects). A site
+  that doesn't answer is a critical gap, not an error.
+- The report ends with the pages it read: run beedle's reviewer on those.
+
 ### 2. Track: before anything else is measured
 
 - In Chrome: the analytics property, its web stream, the key event (`generate_lead` for a

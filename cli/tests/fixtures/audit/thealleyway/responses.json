@@ -1,0 +1,100 @@
+[
+  {
+    "url": "https://thealleyway.info/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "001.html"
+  },
+  {
+    "url": "http://thealleyway.info/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html;charset=utf-8"
+    },
+    "body": "001.html"
+  },
+  {
+    "url": "http://www.thealleyway.info/",
+    "status": 301,
+    "headers": {
+      "location": "http://thealleyway.info/"
+    }
+  },
+  {
+    "url": "https://www.thealleyway.info/",
+    "status": 301,
+    "headers": {
+      "location": "https://thealleyway.info/"
+    }
+  },
+  {
+    "url": "https://thealleyway.info/robots.txt",
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "body": "005.txt"
+  },
+  {
+    "url": "https://thealleyway.info/sitemap.xml",
+    "status": 200,
+    "headers": {
+      "content-type": "application/xml"
+    },
+    "body": "006.xml"
+  },
+  {
+    "url": "https://thealleyway.info/privacy",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "007.html"
+  },
+  {
+    "url": "https://thealleyway.info/terms",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "008.html"
+  },
+  {
+    "url": "https://thealleyway.info/ask",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body": "009.html"
+  },
+  {
+    "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fthealleyway.info%2F&strategy=mobile&category=performance",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body": "010.json"
+  },
+  {
+    "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fthealleyway.info%2F&strategy=desktop&category=performance",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body": "011.json"
+  },
+  {
+    "url": "https://thealleyway.info/go/ig",
+    "status": 302,
+    "headers": {
+      "location": "https://thealleyway.info/?utm_source=instagram&utm_medium=social&utm_campaign=bio"
+    }
+  },
+  {
+    "url": "https://thealleyway.info/go/card",
+    "status": 404,
+    "headers": {}
+  }
+]

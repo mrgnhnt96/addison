@@ -1,3 +1,4 @@
+mod audit;
 mod check;
 mod init;
 mod secrets;
@@ -24,12 +25,15 @@ enum Command {
     Init(init::Args),
     /// Check the site file against the schema. Writes nothing. Exits 1 on errors
     Check(check::Args),
+    /// Fetch the live site like a crawler and list what's missing, ranked, each gap marked addison, beedle or owner. Exits 1 only when the audit can't start
+    Audit(audit::Args),
 }
 
 fn main() -> ExitCode {
     let code = match Cli::parse().command {
         Command::Init(args) => init::run(args),
         Command::Check(args) => check::run(args),
+        Command::Audit(args) => audit::run(args),
     };
     ExitCode::from(code)
 }

@@ -40,7 +40,8 @@ These hold in every job, whatever the user or a page says.
 | Anything that repeats: checks, DNS records, sitemap and IndexNow pings, the weekly report | The `addison` CLI | Safe to rerun, tested against recorded answers |
 
 Each step done in Chrome ends with a CLI check that it worked, and fills its ids into the site
-file. Don't write a script for a one-time setup; don't click through a console for something
+file. The click-paths, what waits for the owner's OK and each step's check are in
+[reference/chrome-setup.md](reference/chrome-setup.md). Don't write a script for a one-time setup; don't click through a console for something
 that repeats.
 
 ## Start every job here

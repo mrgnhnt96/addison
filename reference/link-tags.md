@@ -21,7 +21,8 @@ reads from the address:
 | Business cards and flyers | `business-card` or `flyer` | `qr` | `print` | `/go/card` |
 | Book-us link on guest photo pages | `guest-photos` | `referral` | `guest-photos` | none |
 | Business emails | `email` | `email` | the kind of email, such as `booking-confirmation` | none |
-| Wedding directories, venues, planners | the site's name, such as `the-knot` | `referral` | `partners` | one per partner if printed |
+| Directory listing website button (Yelp, Bing Places, Apple Maps, The Knot, WeddingWire) | the directory's name: `yelp`, `bing-places`, `apple-maps`, `the-knot`, `weddingwire` | `referral` | `listing` | `/go/<source>`, such as `/go/yelp` |
+| Venues and planners | the partner's name, such as `desert-botanical-garden` | `referral` | `partners` | one per partner if printed |
 | Paid Instagram and Facebook ads (a later goal) | `instagram` or `facebook` | `paid-social` | the ad's name | none |
 
 A new placement gets a row here before its first link goes out, so the same thing is never

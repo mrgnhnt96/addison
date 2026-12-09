@@ -11,6 +11,7 @@ First site it serves: The Alleyway (thealleyway.info).
 - [INSTALL.md](INSTALL.md): putting the skill and the `addison` CLI in place
 - [reference/site-file.md](reference/site-file.md): the per-site file, `docs/marketing/promotion.md`
 - [reference/link-tags.md](reference/link-tags.md): how links are tagged, short links and saved sources
+- [reference/listing-pack.md](reference/listing-pack.md): the one text-and-photo pack every business listing copies
 - [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`), for the work that repeats
 
 ```

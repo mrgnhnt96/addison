@@ -34,6 +34,7 @@ listing:
   profile: 12345678901234567890
   api_access: false
 short_links: src/go-links.json
+report_page: https://claude.ai/artifact/0b6f1c52-8d1e-4a7e-9c3d-2f4b6a8c0e1d
 secrets:
   google: GOOGLE_ADC
   cloudflare: CLOUDFLARE_API_TOKEN
@@ -95,6 +96,7 @@ search_console: sc-domain:picto.dev
 | `listing.profile` | with `listing` | Google Business Profile location id | Only on a local-service site |
 | `listing.api_access` | with `listing` | `true` once Google grants Business Profile API access | `false` is pending |
 | `short_links` | no | Path, relative to the repo root, of the file that lists the `/go/` short links | Inside the repo; pending until the file exists |
+| `report_page` | no | The weekly report's artifact page. The first report creates it; every later one refreshes it at the same address | An https address; `TODO` is pending |
 | `secrets` | no | What each secret is for, mapped to its midna secret name (below) | Names only |
 | `waiting_on_owner` | no | What's blocked on the owner, in the order it unblocks work | No empty items |
 

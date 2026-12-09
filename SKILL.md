@@ -112,12 +112,19 @@ to that project. Each says what it would do with `--dry-run` first.
 
 ### 4. Listing: local-service sites only
 
-- Write one listing pack in the website repo next to beedle's page brief: name, category, short
-  and long description, services, towns served, price, hours, links (the `/go/` short links), and
-  the photos the owner must supply. Every directory copies it, so they all say the same.
-- In Chrome, with the owner: Google Business Profile, then the directories the plan names. The
-  owner creates each account (with an OK per account), verifies, pays and approves anything that
-  publishes. Set `listing.profile`.
+- Write one listing pack, `docs/marketing/listing-pack.md`, next to beedle's page brief: name,
+  category, short and long description, services, towns served, price, hours, contact, links (the
+  `/go/` short links), the photos the owner must supply, and where it's listed. Every directory
+  copies it, so they all say the same. Its sections and rules are
+  [reference/listing-pack.md](reference/listing-pack.md). Copy facts from the site and the page
+  brief; anything they don't state is `TODO` and goes to the owner, never a guess.
+- Before a directory's listing goes up, add its short link (`/go/yelp` and so on, per the
+  link-tag table) to the site's short-link list.
+- In Chrome, with the owner: Google Business Profile, then the directories the plan names, each
+  copied field by field from the pack. The owner creates each account (with an OK per account),
+  verifies, pays and approves anything that publishes. Set `listing.profile`, add the listing to
+  the pack's *Where it's listed*, and hand its address to beedle for the site's `sameAs`.
+- When a fact changes, change the site first, then the pack, then every listing it names.
 - Later, once Google grants API access (60 days after verification): drafts of review replies and
   posts, each shown to the owner before it goes out.
 

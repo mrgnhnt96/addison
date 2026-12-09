@@ -144,6 +144,8 @@ and the week before it; `--end YYYY-MM-DD` picks another week.
 - `search_console`: clicks, impressions and average position, then each search that showed the
   site, with the page Google showed most. `without_own_page` lists this week's searches that
   showed only the home page and don't name the site.
+- `ai_check`: the last two months of the AI check (job 6), from the files in the website repo:
+  how many answers named or cited the site, by assistant, and who was named instead.
 - Each part has a `status`: `ok`, `skipped` (not set up yet, which isn't an error) or `failed`
   with `why`, such as the robot not yet being a Viewer on the property. It exits 1 when a part
   failed; a `why` that names the owner goes in `waiting_on_owner`.
@@ -151,7 +153,8 @@ and the week before it; `--end YYYY-MM-DD` picks another week.
 Then:
 
 1. Turn the JSON into one artifact page: this week against last for visits, booking requests
-   (the key event) and searches, the sources that brought them, and what's pending. The first
+   (the key event) and searches, the sources that brought them, whether AI assistants name the
+   site this month against last, and what's pending. The first
    week creates the page and saves its link as `report_page` in the site file; every later week
    republishes to that link, so the owner keeps one bookmark.
 2. Add each `without_own_page` search to the *Search phrases* in beedle's page brief,
@@ -162,9 +165,18 @@ Then:
 ### 6. AI check: every month
 
 Ask the same ten questions a customer would (such as "photo booth rental in Phoenix") in
-ChatGPT, Claude, Perplexity and Gemini, in Chrome with the owner signed in. Log which businesses
-each names and which pages it cites, and keep the results month over month next to the site
-file so the report can show whether the site starts to appear.
+ChatGPT, Claude, Perplexity and Gemini, in Chrome with the owner signed in, and log which
+businesses each answer names and which pages it cites. The questions and one file a month live in
+`docs/marketing/ai-check/` in the website repo; the steps, the files and how to choose the
+questions are in [reference/ai-check.md](reference/ai-check.md).
+
+- `addison ai-check status --dir <repo>` lists what this month still needs. The first time, it
+  asks for `questions.json`: write the ten questions and the business's names, and show the owner.
+- In Chrome, a new chat for each question; log each answer as soon as it's read with
+  `addison ai-check log --dir <repo> --assistant <name> --question <n> --named "…" --cited <url>`.
+  It works out whether the answer named or cited the site.
+- When `status` says every assistant is done, commit the month's file and tell the owner how many
+  answers named or cited the site against last month (`addison ai-check summary`).
 
 ## Where Addison stops and beedle starts
 

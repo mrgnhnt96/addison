@@ -14,6 +14,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::ai_check;
 use crate::google;
 use crate::http::{Http, Live, Request};
 use crate::job::{self, Env};
@@ -66,9 +67,15 @@ pub fn run(args: Args) -> u8 {
     };
     match report(&Live::new(), &job::process_env, &file, end) {
         Ok(report) => {
-            let text = serde_json::to_string_pretty(&report).expect("the report is JSON");
+            let ai_check = ai_check::report_section(&args.dir);
+            let failed = report.failed() || matches!(ai_check, Section::Failed { .. });
+            let out = Printed {
+                report: &report,
+                ai_check,
+            };
+            let text = serde_json::to_string_pretty(&out).expect("the report is JSON");
             println!("{}", redact(&text));
-            u8::from(report.failed())
+            u8::from(failed)
         }
         Err(why) => {
             eprintln!("addison: {}", redact(&why));
@@ -78,6 +85,15 @@ pub fn run(args: Args) -> u8 {
 }
 
 // ---------- The report ----------
+
+/// What `run` prints: the report, then the monthly AI check read from the
+/// website repo.
+#[derive(Serialize)]
+struct Printed<'a> {
+    #[serde(flatten)]
+    report: &'a Report,
+    ai_check: Section<ai_check::Summary>,
+}
 
 #[derive(Debug, Serialize)]
 pub struct Report {
@@ -850,6 +866,12 @@ impl Day {
 
     pub fn plus(self, days: i64) -> Self {
         Self(self.0 + days)
+    }
+
+    /// `YYYY-MM`.
+    pub fn month(self) -> String {
+        let (y, m, _) = self.civil();
+        format!("{y:04}-{m:02}")
     }
 
     fn civil(self) -> (i64, i64, i64) {

@@ -26,8 +26,6 @@ pub const INDEXNOW: &str = "https://api.indexnow.org/indexnow";
 /// IndexNow takes at most this many addresses in one notice.
 const BATCH: usize = 10_000;
 
-const SEARCH_CONSOLE: &str = "https://www.googleapis.com/webmasters/v3/sites";
-
 #[derive(clap::Args)]
 pub struct Args {
     /// The website repo's root
@@ -197,14 +195,15 @@ fn submit_sitemap(
         Ok(adc) => adc,
         Err(why) => return Step::Failed(why),
     };
-    let token = match google::robot_token(http, &adc, google::WEBMASTERS) {
+    let token = match google::robot_token(http, &adc, &[google::WEBMASTERS]) {
         Ok(token) => token,
         Err(why) => return Step::Failed(why),
     };
     let url = format!(
-        "{SEARCH_CONSOLE}/{}/sitemaps/{}",
-        encode(property),
-        encode(&site.sitemap)
+        "{}/{}/sitemaps/{}",
+        google::SEARCH_CONSOLE,
+        google::encode(property),
+        google::encode(&site.sitemap)
     );
     let response = match http.send(&Request::new("PUT", url).bearer(&token).empty_body()) {
         Ok(response) => response,
@@ -223,11 +222,6 @@ fn submit_sitemap(
             "Search Console answered {status} to the sitemap submission"
         )),
     }
-}
-
-/// Percent-encodes a whole path segment, `:` and `/` included.
-fn encode(segment: &str) -> String {
-    url::form_urlencoded::byte_serialize(segment.as_bytes()).collect()
 }
 
 // ---------- IndexNow ----------

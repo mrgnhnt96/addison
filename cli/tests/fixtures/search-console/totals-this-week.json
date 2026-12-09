@@ -1,0 +1,11 @@
+{
+  "rows": [
+    {
+      "clicks": 12,
+      "impressions": 340,
+      "ctr": 0.03529411764705882,
+      "position": 9.43
+    }
+  ],
+  "responseAggregationType": "byProperty"
+}

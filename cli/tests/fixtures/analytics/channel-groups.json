@@ -1,0 +1,18 @@
+{
+  "channelGroups": [
+    {
+      "name": "properties/412345678/channelGroups/7744001",
+      "displayName": "Default Channel Group",
+      "description": "Default channel group definition",
+      "systemDefined": true,
+      "primary": true
+    },
+    {
+      "name": "properties/412345678/channelGroups/9182736",
+      "displayName": "Addison sources",
+      "description": "",
+      "systemDefined": false,
+      "primary": false
+    }
+  ]
+}

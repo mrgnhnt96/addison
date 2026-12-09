@@ -44,6 +44,9 @@ pub struct SiteFile {
     pub listing: Option<Listing>,
     #[serde(default)]
     pub short_links: Option<String>,
+    /// The weekly report's page, refreshed at the same link each week.
+    #[serde(default)]
+    pub report_page: Option<String>,
     #[serde(default)]
     pub secrets: Secrets,
     #[serde(default)]
@@ -333,6 +336,17 @@ fn validate(file: &SiteFile, root: &Path) -> Vec<Finding> {
 
     if let Some(path) = &file.short_links {
         check_repo_path("short_links", path, root, &mut out);
+    }
+
+    if let Some(page) = &file.report_page {
+        if is_todo(page) {
+            out.push(Finding::pending("report_page", "TODO"));
+        } else if url::Url::parse(page).map_or(true, |u| u.scheme() != "https") {
+            out.push(Finding::error(
+                "report_page",
+                "must be the report page's https address",
+            ));
+        }
     }
 
     for (purpose, name) in file.secrets.named() {

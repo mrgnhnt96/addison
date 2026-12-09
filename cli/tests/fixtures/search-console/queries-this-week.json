@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "photo booth rental phoenix"
+      ],
+      "clicks": 3,
+      "impressions": 120,
+      "ctr": 0.025,
+      "position": 11.27
+    },
+    {
+      "keys": [
+        "wedding photo booth phoenix"
+      ],
+      "clicks": 1,
+      "impressions": 60,
+      "ctr": 0.016666666666666666,
+      "position": 15.84
+    },
+    {
+      "keys": [
+        "photo booth rental mesa az"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0.0,
+      "position": 24.6
+    },
+    {
+      "keys": [
+        "the alleyway photo booth"
+      ],
+      "clicks": 6,
+      "impressions": 14,
+      "ctr": 0.42857142857142855,
+      "position": 1.0
+    }
+  ],
+  "responseAggregationType": "byProperty"
+}

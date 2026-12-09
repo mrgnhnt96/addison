@@ -397,3 +397,22 @@ fn long_bare_ids_are_read_as_text() {
         "98765432109876543210123"
     );
 }
+
+#[test]
+fn the_report_page_is_an_https_address() {
+    let with = |page: &str| FULL.replace("secrets:", &format!("report_page: {page}\nsecrets:"));
+    assert_eq!(
+        errors(&with(
+            "https://claude.ai/artifact/0b6f1c52-8d1e-4a7e-9c3d-2f4b6a8c0e1d"
+        )),
+        vec![]
+    );
+    assert_eq!(
+        findings(&with("TODO")),
+        vec![Finding::pending("report_page", "TODO")]
+    );
+    assert_eq!(
+        errors_at(&with("claude.ai/artifact/x"), "report_page"),
+        vec!["must be the report page's https address"]
+    );
+}

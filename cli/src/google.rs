@@ -14,6 +14,34 @@ pub const TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
 /// Read and write access to Search Console, for submitting a sitemap.
 pub const WEBMASTERS: &str = "https://www.googleapis.com/auth/webmasters";
 
+/// Reading Search Console's numbers, for the weekly report.
+pub const WEBMASTERS_READONLY: &str = "https://www.googleapis.com/auth/webmasters.readonly";
+
+/// Reading analytics reports and settings, for the weekly report.
+pub const ANALYTICS_READONLY: &str = "https://www.googleapis.com/auth/analytics.readonly";
+
+/// Search Console's sites, each followed by its percent-encoded property.
+pub const SEARCH_CONSOLE: &str = "https://www.googleapis.com/webmasters/v3/sites";
+
+/// Percent-encodes a whole path segment, `:` and `/` included.
+pub fn encode(segment: &str) -> String {
+    url::form_urlencoded::byte_serialize(segment.as_bytes()).collect()
+}
+
+/// Google's message from an error answer, or nothing when it has none.
+pub fn error_message(body: &str) -> Option<String> {
+    let value: serde_json::Value = serde_json::from_str(body).ok()?;
+    value["error"]["message"]
+        .as_str()
+        .map(str::to_owned)
+        .filter(|m| !m.is_empty())
+}
+
+/// Google says the API isn't turned on in the Cloud project.
+pub fn is_service_disabled(body: &str) -> bool {
+    body.contains("SERVICE_DISABLED") || body.contains("has not been used in project")
+}
+
 /// An application-default credentials file made with
 /// `gcloud auth application-default login --impersonate-service-account=…`.
 #[derive(Deserialize)]
@@ -52,9 +80,9 @@ struct OAuthError {
     error: String,
 }
 
-/// A token of the robot's carrying `scope`. `adc` is the login's JSON, as
+/// A token of the robot's carrying `scopes`. `adc` is the login's JSON, as
 /// `midna secret exec GOOGLE_ADC` sets `$GOOGLE_ADC`, or a path to it.
-pub fn robot_token(http: &dyn Http, adc: &str, scope: &str) -> Result<String, String> {
+pub fn robot_token(http: &dyn Http, adc: &str, scopes: &[&str]) -> Result<String, String> {
     let text = if adc.trim_start().starts_with('{') {
         adc.to_owned()
     } else {
@@ -95,7 +123,7 @@ pub fn robot_token(http: &dyn Http, adc: &str, scope: &str) -> Result<String, St
         &Request::new("POST", url.as_str())
             .bearer(&owner.access_token)
             .json(&json!({
-                "scope": [scope],
+                "scope": scopes,
                 "delegates": adc.delegates,
                 "lifetime": "600s",
             })),
@@ -141,7 +169,7 @@ mod tests {
             ("POST https://oauth2.googleapis.com/token", 200, TOKEN),
             (IMPERSONATE, 200, BORROWED),
         ]);
-        let token = robot_token(&http, ADC, WEBMASTERS).unwrap();
+        let token = robot_token(&http, ADC, &[WEBMASTERS_READONLY, ANALYTICS_READONLY]).unwrap();
         assert_eq!(token, "ya29.robot-test-token");
 
         let sent = http.sent.borrow();
@@ -155,7 +183,10 @@ mod tests {
         );
         drop(sent);
         let body = http.body(1);
-        assert_eq!(body["scope"], json!([WEBMASTERS]));
+        assert_eq!(
+            body["scope"],
+            json!([WEBMASTERS_READONLY, ANALYTICS_READONLY])
+        );
     }
 
     #[test]
@@ -165,7 +196,7 @@ mod tests {
             400,
             INVALID_GRANT,
         )]);
-        let err = robot_token(&http, ADC, WEBMASTERS).unwrap_err();
+        let err = robot_token(&http, ADC, &[WEBMASTERS]).unwrap_err();
         assert!(err.contains("expired or was revoked"), "{err}");
     }
 
@@ -175,7 +206,7 @@ mod tests {
             ("POST https://oauth2.googleapis.com/token", 200, TOKEN),
             (IMPERSONATE, 403, DENIED),
         ]);
-        let err = robot_token(&http, ADC, WEBMASTERS).unwrap_err();
+        let err = robot_token(&http, ADC, &[WEBMASTERS]).unwrap_err();
         assert!(
             err.contains("can't borrow addison@alleyway-site.iam.gserviceaccount.com"),
             "{err}"
@@ -188,7 +219,7 @@ mod tests {
         let http = Script::new(vec![]);
         let adc =
             r#"{"type":"authorized_user","client_id":"x","client_secret":"y","refresh_token":"z"}"#;
-        let err = robot_token(&http, adc, WEBMASTERS).unwrap_err();
+        let err = robot_token(&http, adc, &[WEBMASTERS]).unwrap_err();
         assert!(err.contains("authorized_user login"), "{err}");
     }
 }

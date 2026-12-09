@@ -29,6 +29,7 @@ site: https://thealleyway.info
 kind: local-service
 area: Phoenix metro, AZ
 google_cloud_project: alleyway-site
+robot_account: addison@alleyway-site.iam.gserviceaccount.com
 analytics:
   property: 412345678
   measurement_id: G-AB12CD34EF
@@ -40,6 +41,7 @@ listing:
   profile: \"1234567890\"
   api_access: true
 secrets:
+  google: GOOGLE_ADC
   cloudflare: CLOUDFLARE_API_TOKEN
 waiting_on_owner:
   - Business Profile verified
@@ -57,7 +59,10 @@ fn full_file_has_no_findings() {
     assert_eq!(file.analytics.unwrap().property, "412345678");
     assert_eq!(
         file.secrets.named(),
-        vec![("cloudflare", "CLOUDFLARE_API_TOKEN")]
+        vec![
+            ("google", "GOOGLE_ADC"),
+            ("cloudflare", "CLOUDFLARE_API_TOKEN")
+        ]
     );
 }
 
@@ -75,6 +80,7 @@ fn local_service_template_is_valid_and_lists_what_is_pending() {
         pending,
         [
             "google_cloud_project",
+            "robot_account",
             "analytics.property",
             "analytics.measurement_id",
             "bing.imported",
@@ -123,7 +129,7 @@ fn unknown_field_is_an_error_with_its_line() {
     let text = FULL.replace("bing:\n", "bign:\n");
     let found = errors(&text);
     assert_eq!(found.len(), 1, "{found:?}");
-    assert_eq!(found[0].at, "line 12");
+    assert_eq!(found[0].at, "line 13");
     assert!(
         found[0].message.contains("unknown field `bign`"),
         "{}",
@@ -215,6 +221,39 @@ fn cloud_project_id_is_checked() {
 }
 
 #[test]
+fn robot_account_must_be_a_service_account_email() {
+    for bad in [
+        "addison@gmail.com",
+        "addison",
+        "addison@alleyway-site.example.com",
+    ] {
+        let text = FULL.replace("addison@alleyway-site.iam.gserviceaccount.com", bad);
+        assert_eq!(errors_at(&text, "robot_account").len(), 1, "{bad}");
+    }
+}
+
+#[test]
+fn robot_account_must_belong_to_the_cloud_project() {
+    let text = FULL.replace(
+        "addison@alleyway-site.iam.gserviceaccount.com",
+        "addison@other-project.iam.gserviceaccount.com",
+    );
+    assert_eq!(
+        errors_at(&text, "robot_account"),
+        ["belongs to project other-project, not google_cloud_project alleyway-site"]
+    );
+}
+
+#[test]
+fn robot_account_with_the_project_still_todo_is_fine() {
+    let text = FULL.replace(
+        "google_cloud_project: alleyway-site",
+        "google_cloud_project: TODO",
+    );
+    assert_eq!(errors(&text), vec![]);
+}
+
+#[test]
 fn search_console_must_cover_the_site() {
     for ok in ["sc-domain:thealleyway.info", "https://thealleyway.info/"] {
         let text = FULL.replace(
@@ -297,7 +336,7 @@ fn secret_values_are_caught_without_echoing_them() {
         let found = errors(&text);
         let line = found
             .iter()
-            .find(|f| f.at == "line 18")
+            .find(|f| f.at == "line 20")
             .unwrap_or_else(|| panic!("{value}: {found:?}"));
         assert!(
             !line.message.contains(value),
@@ -309,7 +348,7 @@ fn secret_values_are_caught_without_echoing_them() {
 #[test]
 fn secret_values_in_the_notes_are_caught_too() {
     let text = format!("{FULL}token was -----BEGIN PRIVATE KEY----- oops\n");
-    assert_eq!(errors_at(&text, "line 24").len(), 1);
+    assert_eq!(errors_at(&text, "line 26").len(), 1);
 }
 
 #[test]
@@ -338,7 +377,7 @@ fn a_value_in_a_typed_field_is_still_caught() {
     let token = FAKE_MIXED;
     let text = FULL.replace("imported: true", &format!("imported: {token}"));
     let found = errors(&text);
-    assert_eq!(found[0].at, "line 13");
+    assert_eq!(found[0].at, "line 14");
     assert!(
         found.iter().any(|f| f.message.contains(token)),
         "serde quotes it; check::report redacts it"

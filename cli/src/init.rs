@@ -90,6 +90,7 @@ addison: {version}
 site: https://{host}
 kind: {kind}
 {area_line}google_cloud_project: TODO
+robot_account: TODO
 analytics:
   property: TODO
   measurement_id: TODO
@@ -99,6 +100,7 @@ bing:
   imported: false
 {listing}short_links: TODO
 secrets:
+  google: GOOGLE_ADC
   cloudflare: CLOUDFLARE_API_TOKEN
   indexnow: INDEXNOW_KEY
   bing_webmaster: BING_WEBMASTER_API_KEY

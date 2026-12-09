@@ -48,7 +48,7 @@ fn init_writes_a_valid_site_file() {
         "{printed}"
     );
     assert!(
-        printed.ends_with("docs/marketing/promotion.md is valid, 7 pending\n"),
+        printed.ends_with("docs/marketing/promotion.md is valid, 8 pending\n"),
         "{printed}"
     );
 

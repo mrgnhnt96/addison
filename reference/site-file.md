@@ -22,6 +22,7 @@ site: https://thealleyway.info
 kind: local-service
 area: "Phoenix metro, AZ"
 google_cloud_project: alleyway-site
+robot_account: addison@alleyway-site.iam.gserviceaccount.com
 analytics:
   property: 412345678
   measurement_id: G-AB12CD34EF
@@ -34,6 +35,7 @@ listing:
   api_access: false
 short_links: src/go-links.json
 secrets:
+  google: GOOGLE_ADC
   cloudflare: CLOUDFLARE_API_TOKEN
   indexnow: INDEXNOW_KEY
   bing_webmaster: BING_WEBMASTER_API_KEY
@@ -84,6 +86,7 @@ search_console: sc-domain:picto.dev
 | `kind` | yes | `local-service` (a business that serves an area, with a Google Business Profile) or `product` | Only these two |
 | `area` | for local-service | Where the business serves, in the words a customer uses: `"Phoenix metro, AZ"` | Missing on local-service, or empty, is an error |
 | `google_cloud_project` | no | Id of the Google Cloud project the site's APIs are enabled in | 6–30 lowercase letters, digits and hyphens, starting with a letter |
+| `robot_account` | no | Email of the service account the site's Google login borrows to read analytics and Search Console. It has no key | `<name>@<project>.iam.gserviceaccount.com`, in `google_cloud_project` when that's known |
 | `analytics.property` | with `analytics` | GA4 property id, digits only | 6–12 digits |
 | `analytics.measurement_id` | with `analytics` | GA4 web stream's measurement id | `G-` then 6–12 capitals or digits |
 | `analytics.conversions` | with `analytics` | Key events: `generate_lead` for a booking request, `sign_up` for a product | At least one; GA4 event names (a letter, then up to 39 letters, digits or `_`); not starting `firebase_`, `google_` or `ga_` |
@@ -104,14 +107,43 @@ runs under `midna secret exec NAME -- <command>`, which sets `$NAME` for that co
 
 | Purpose | Default name | What it's for |
 |---|---|---|
+| `google` | `GOOGLE_ADC` | The site's Google login (an application-default credentials file) that borrows `robot_account`. Addison asks for read-only analytics and Search Console scopes with it |
 | `cloudflare` | `CLOUDFLARE_API_TOKEN` | DNS records (site verification) and the short-link worker. Token scoped to the one zone: DNS Edit, Workers Scripts and Routes Edit |
 | `indexnow` | `INDEXNOW_KEY` | The IndexNow key. The site also serves it as a text file at its root, which is public by design; the store holds it so commands can read it |
 | `bing_webmaster` | `BING_WEBMASTER_API_KEY` | Bing Webmaster Tools API: sitemap submission and stats |
 | `pagespeed` | `PAGESPEED_API_KEY` | PageSpeed Insights API, for audits past the keyless quota |
 | `business_profile` | `BUSINESS_PROFILE_TOKEN` | Business Profile API, once access is granted |
 
-Google Analytics and Search Console have no entry: the report reads them with the owner's
-read-only `gcloud auth application-default login`, so no key is stored.
+### Google: a login that borrows the robot account
+
+Analytics and Search Console are read by the site's robot account, a service account in
+`google_cloud_project` that has no key. The owner's login borrows it, and that login is saved
+per website as `GOOGLE_ADC`, never as the Mac's own gcloud login. Each website gets its own, so
+one site's login can't reach another site's data.
+
+Google blocks the analytics scope for gcloud's built-in login client, so the login asks only for
+the right to borrow the robot account; the robot's tokens carry the read-only scopes. Setting
+it up, once per website:
+
+1. In the website's Cloud project, turn on the Analytics Data, Analytics Admin, Search Console
+   and IAM Credentials APIs, create the robot account, and give the owner's Google account the
+   Service Account Token Creator role on it (an OK from the owner first).
+2. In a terminal in the website's project, the owner signs in with a throwaway gcloud folder,
+   so the Mac's gcloud login is untouched, and the file goes straight into the store:
+
+   ```sh
+   d=$(mktemp -d)
+   CLOUDSDK_CONFIG="$d" gcloud auth application-default login \
+     --impersonate-service-account=<robot_account>
+   midna secret save GOOGLE_ADC < "$d/application_default_credentials.json"
+   rm -rf "$d"
+   ```
+
+3. The owner adds the robot's email as a Viewer on the analytics property and as a user in
+   Search Console. Until then, both are in `waiting_on_owner`.
+
+The owner has to pick the Google account that has the Token Creator role; any other account gets
+`iam.serviceAccounts.getAccessToken` denied when the robot's token is asked for.
 
 midna secrets belong to a project (the folder they were saved in) unless saved with `--global`.
 `check` runs `midna secret list` in the website repo and lists every named secret it doesn't find

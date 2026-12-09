@@ -1,5 +1,20 @@
 # addison
 
-A Claude skill (and its research) for promoting websites and driving organic traffic: search visibility (SEO), Google Search Console, Google Ads, analytics and traffic-source tracking (UTM links, referrers), done programmatically.
+A Claude Code skill for promoting a live website and measuring where its visitors come from:
+analytics and tagged links, Google Search Console, Bing and IndexNow, business listings, a weekly
+visitor-source report, and a monthly check of what AI assistants say. Pages themselves are
+[beedle](https://github.com/mrgnhnt96/beedle)'s job.
 
-First site it serves: The Alleyway (thealleyway.info), built in the purah repo.
+First site it serves: The Alleyway (thealleyway.info).
+
+- [SKILL.md](SKILL.md): the six jobs, the guardrails and the split with beedle
+- [INSTALL.md](INSTALL.md): putting the skill and the `addison` CLI in place
+- [reference/site-file.md](reference/site-file.md): the per-site file, `docs/marketing/promotion.md`
+- [reference/link-tags.md](reference/link-tags.md): how links are tagged, short links and saved sources
+- [cli/](cli/): the `addison` CLI (`init`, `check`), for the work that repeats
+
+```
+cargo install --path cli
+addison init --dir <website-repo> --site https://example.com --kind product
+addison check --dir <website-repo>
+```

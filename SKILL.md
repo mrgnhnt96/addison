@@ -131,11 +131,33 @@ to that project. Each says what it would do with `--dry-run` first.
 
 ### 5. Report: every week
 
-`addison report` reads the analytics and Search Console APIs as the site's robot account,
-through the website's `GOOGLE_ADC` login, with read-only scopes, and prints JSON: visits by source, searches with clicks and position, key events by
-source, each against last week. Turn it into one artifact page refreshed at the same link each
-week. Add searches that show the site but have no page of their own to the *Search phrases* in
-beedle's page brief, `docs/marketing/page-brief.md`, with their source and date.
+In the website repo's terminal:
+`midna secret exec GOOGLE_ADC -- addison report --dir .`. It reads analytics and Search Console
+as the site's robot account, through the website's `GOOGLE_ADC` login, with read-only scopes,
+and prints JSON for the week ending three days ago (when Search Console's numbers have settled)
+and the week before it; `--end YYYY-MM-DD` picks another week.
+
+- `analytics`: visits by channel and by source and medium, and each key event in the site file
+  (`generate_lead`) by source. Channels come from the property's `Addison sources` channel group,
+  so printed codes and AI assistants show as their own; without it the report says so in
+  `notes` and uses Analytics' default channels.
+- `search_console`: clicks, impressions and average position, then each search that showed the
+  site, with the page Google showed most. `without_own_page` lists this week's searches that
+  showed only the home page and don't name the site.
+- Each part has a `status`: `ok`, `skipped` (not set up yet, which isn't an error) or `failed`
+  with `why`, such as the robot not yet being a Viewer on the property. It exits 1 when a part
+  failed; a `why` that names the owner goes in `waiting_on_owner`.
+
+Then:
+
+1. Turn the JSON into one artifact page: this week against last for visits, booking requests
+   (the key event) and searches, the sources that brought them, and what's pending. The first
+   week creates the page and saves its link as `report_page` in the site file; every later week
+   republishes to that link, so the owner keeps one bookmark.
+2. Add each `without_own_page` search to the *Search phrases* in beedle's page brief,
+   `docs/marketing/page-brief.md`, with its impressions and the week, unless it's already there.
+   Beedle decides whether it earns a page.
+3. Tell the owner the link and the two or three things that changed most.
 
 ### 6. AI check: every month
 

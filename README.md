@@ -13,7 +13,7 @@ First site it serves: The Alleyway (thealleyway.info).
 - [reference/chrome-setup.md](reference/chrome-setup.md): the one-time console setup in Chrome, with a check after each step
 - [reference/link-tags.md](reference/link-tags.md): how links are tagged, short links and saved sources
 - [reference/listing-pack.md](reference/listing-pack.md): the one text-and-photo pack every business listing copies
-- [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`), for the work that repeats
+- [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`, `report`), for the work that repeats
 
 ```sh
 cargo install --path cli
@@ -24,4 +24,5 @@ addison audit --dir <website-repo>
 # in the website repo's terminal, with its own midna secrets
 midna secret exec CLOUDFLARE_API_TOKEN -- addison dns --dir . --token google-site-verification=…
 midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- addison ping --dir .
+midna secret exec GOOGLE_ADC -- addison report --dir .
 ```

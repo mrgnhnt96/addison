@@ -98,8 +98,8 @@ Wording and page checks go to beedle's reviewer; don't repeat them.
 
 ### 5. Report: every week
 
-`addison report` reads the analytics and Search Console APIs with the owner's read-only Google
-login and prints JSON: visits by source, searches with clicks and position, key events by
+`addison report` reads the analytics and Search Console APIs as the site's robot account,
+through the website's `GOOGLE_ADC` login, with read-only scopes, and prints JSON: visits by source, searches with clicks and position, key events by
 source, each against last week. Turn it into one artifact page refreshed at the same link each
 week. Add searches that show the site but have no page of their own to the *Search phrases* in
 beedle's page brief, `docs/marketing/page-brief.md`, with their source and date.

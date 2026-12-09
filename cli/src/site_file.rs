@@ -30,6 +30,10 @@ pub struct SiteFile {
     pub area: Option<String>,
     #[serde(default, deserialize_with = "opt_id")]
     pub google_cloud_project: Option<String>,
+    /// The service account the site's Google login borrows to read analytics
+    /// and Search Console; it has no key of its own.
+    #[serde(default)]
+    pub robot_account: Option<String>,
     #[serde(default)]
     pub analytics: Option<Analytics>,
     #[serde(default)]
@@ -91,6 +95,7 @@ pub struct Listing {
 #[derive(Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Secrets {
+    pub google: Option<String>,
     pub cloudflare: Option<String>,
     pub indexnow: Option<String>,
     pub bing_webmaster: Option<String>,
@@ -102,6 +107,7 @@ impl Secrets {
     /// `(purpose, name)` for every secret the file names.
     pub fn named(&self) -> Vec<(&'static str, &str)> {
         [
+            ("google", &self.google),
             ("cloudflare", &self.cloudflare),
             ("indexnow", &self.indexnow),
             ("bing_webmaster", &self.bing_webmaster),
@@ -281,6 +287,10 @@ fn validate(file: &SiteFile, root: &Path) -> Vec<Finding> {
         }
     }
 
+    if let Some(robot) = &file.robot_account {
+        check_robot_account(robot, file.google_cloud_project.as_deref(), &mut out);
+    }
+
     if let Some(analytics) = &file.analytics {
         check_analytics(analytics, &mut out);
     }
@@ -370,6 +380,37 @@ pub fn site_host(site: &str) -> Result<String, String> {
     url.host_str()
         .map(str::to_owned)
         .ok_or_else(|| "has no host".into())
+}
+
+/// A service account's email: `<name>@<project>.iam.gserviceaccount.com`. When
+/// `google_cloud_project` is known, the account must belong to that project.
+fn check_robot_account(robot: &str, project: Option<&str>, out: &mut Vec<Finding>) {
+    static ROBOT: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"^[a-z][a-z0-9-]{4,28}[a-z0-9]@([a-z][a-z0-9-]{4,28}[a-z0-9])\.iam\.gserviceaccount\.com$")
+            .unwrap()
+    });
+    if is_todo(robot) {
+        out.push(Finding::pending("robot_account", "TODO"));
+        return;
+    }
+    let Some(caps) = ROBOT.captures(robot) else {
+        out.push(Finding::error(
+            "robot_account",
+            "not a service account email (<name>@<project>.iam.gserviceaccount.com)",
+        ));
+        return;
+    };
+    if let Some(project) = project.filter(|p| !is_todo(p))
+        && &caps[1] != project
+    {
+        out.push(Finding::error(
+            "robot_account",
+            format!(
+                "belongs to project {}, not google_cloud_project {project}",
+                &caps[1]
+            ),
+        ));
+    }
 }
 
 fn check_analytics(a: &Analytics, out: &mut Vec<Finding>) {

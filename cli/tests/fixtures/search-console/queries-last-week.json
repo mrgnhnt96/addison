@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "photo booth rental phoenix"
+      ],
+      "clicks": 1,
+      "impressions": 70,
+      "ctr": 0.014285714285714285,
+      "position": 16.1
+    },
+    {
+      "keys": [
+        "the alleyway photo booth"
+      ],
+      "clicks": 4,
+      "impressions": 9,
+      "ctr": 0.4444444444444444,
+      "position": 1.22
+    },
+    {
+      "keys": [
+        "photo booth for a birthday"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0.0,
+      "position": 30.0
+    }
+  ],
+  "responseAggregationType": "byProperty"
+}

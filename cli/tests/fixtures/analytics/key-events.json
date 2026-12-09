@@ -1,0 +1,105 @@
+{
+  "dimensionHeaders": [
+    {
+      "name": "eventName"
+    },
+    {
+      "name": "sessionSource"
+    },
+    {
+      "name": "sessionMedium"
+    },
+    {
+      "name": "sessionCustomChannelGroup:9182736"
+    },
+    {
+      "name": "dateRange"
+    }
+  ],
+  "metricHeaders": [
+    {
+      "name": "eventCount",
+      "type": "TYPE_INTEGER"
+    }
+  ],
+  "rows": [
+    {
+      "dimensionValues": [
+        {
+          "value": "generate_lead"
+        },
+        {
+          "value": "instagram"
+        },
+        {
+          "value": "social"
+        },
+        {
+          "value": "Organic Social"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "generate_lead"
+        },
+        {
+          "value": "google"
+        },
+        {
+          "value": "organic"
+        },
+        {
+          "value": "Organic Search"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "generate_lead"
+        },
+        {
+          "value": "(direct)"
+        },
+        {
+          "value": "(none)"
+        },
+        {
+          "value": "Direct"
+        },
+        {
+          "value": "last_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "rowCount": 3,
+  "metadata": {
+    "currencyCode": "USD",
+    "timeZone": "America/Phoenix"
+  },
+  "kind": "analyticsData#runReport"
+}

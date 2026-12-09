@@ -1,0 +1,219 @@
+{
+  "dimensionHeaders": [
+    {
+      "name": "sessionSource"
+    },
+    {
+      "name": "sessionMedium"
+    },
+    {
+      "name": "sessionCustomChannelGroup:9182736"
+    },
+    {
+      "name": "dateRange"
+    }
+  ],
+  "metricHeaders": [
+    {
+      "name": "sessions",
+      "type": "TYPE_INTEGER"
+    }
+  ],
+  "rows": [
+    {
+      "dimensionValues": [
+        {
+          "value": "google"
+        },
+        {
+          "value": "organic"
+        },
+        {
+          "value": "Organic Search"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "(direct)"
+        },
+        {
+          "value": "(none)"
+        },
+        {
+          "value": "Direct"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "9"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "instagram"
+        },
+        {
+          "value": "social"
+        },
+        {
+          "value": "Organic Social"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "booth-sign"
+        },
+        {
+          "value": "qr"
+        },
+        {
+          "value": "Printed codes"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "chatgpt.com"
+        },
+        {
+          "value": "referral"
+        },
+        {
+          "value": "AI assistants"
+        },
+        {
+          "value": "this_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "(direct)"
+        },
+        {
+          "value": "(none)"
+        },
+        {
+          "value": "Direct"
+        },
+        {
+          "value": "last_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "instagram"
+        },
+        {
+          "value": "social"
+        },
+        {
+          "value": "Organic Social"
+        },
+        {
+          "value": "last_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "google"
+        },
+        {
+          "value": "organic"
+        },
+        {
+          "value": "Organic Search"
+        },
+        {
+          "value": "last_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "dimensionValues": [
+        {
+          "value": "business-card"
+        },
+        {
+          "value": "qr"
+        },
+        {
+          "value": "Printed codes"
+        },
+        {
+          "value": "last_week"
+        }
+      ],
+      "metricValues": [
+        {
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "rowCount": 9,
+  "metadata": {
+    "currencyCode": "USD",
+    "timeZone": "America/Phoenix"
+  },
+  "kind": "analyticsData#runReport"
+}

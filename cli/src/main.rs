@@ -6,6 +6,7 @@ mod http;
 mod init;
 mod job;
 mod ping;
+mod report;
 mod secrets;
 mod site_file;
 
@@ -38,6 +39,10 @@ enum Command {
     /// Submit the sitemap to Search Console and tell IndexNow about new, changed and gone
     /// addresses. Run under `midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- …` in the website repo
     Ping(ping::Args),
+    /// Print the week's visits by source and channel, key events by source and Google searches,
+    /// each against the week before, as JSON. Read-only. Run under
+    /// `midna secret exec GOOGLE_ADC -- …` in the website repo. Exits 1 when a part fails
+    Report(report::Args),
 }
 
 fn main() -> ExitCode {
@@ -47,6 +52,7 @@ fn main() -> ExitCode {
         Command::Audit(args) => audit::run(args),
         Command::Dns(args) => dns::run(args),
         Command::Ping(args) => ping::run(args),
+        Command::Report(args) => report::run(args),
     };
     ExitCode::from(code)
 }

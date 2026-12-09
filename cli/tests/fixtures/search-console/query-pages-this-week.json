@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "photo booth rental phoenix",
+        "https://thealleyway.info/"
+      ],
+      "clicks": 3,
+      "impressions": 120,
+      "ctr": 0.025,
+      "position": 11.27
+    },
+    {
+      "keys": [
+        "wedding photo booth phoenix",
+        "https://thealleyway.info/"
+      ],
+      "clicks": 1,
+      "impressions": 50,
+      "ctr": 0.02,
+      "position": 16.2
+    },
+    {
+      "keys": [
+        "photo booth rental mesa az",
+        "https://thealleyway.info/"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0.0,
+      "position": 24.6
+    },
+    {
+      "keys": [
+        "the alleyway photo booth",
+        "https://thealleyway.info/"
+      ],
+      "clicks": 6,
+      "impressions": 14,
+      "ctr": 0.42857142857142855,
+      "position": 1.0
+    },
+    {
+      "keys": [
+        "wedding photo booth phoenix",
+        "https://thealleyway.info/ask"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0.0,
+      "position": 14.0
+    }
+  ],
+  "responseAggregationType": "byPage"
+}

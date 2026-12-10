@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": 400,
+    "message": "The necessary verification token could not be found on your site.",
+    "errors": [
+      {
+        "message": "The necessary verification token could not be found on your site.",
+        "domain": "global",
+        "reason": "badRequest"
+      }
+    ]
+  }
+}

@@ -145,6 +145,17 @@ it up, once per website:
    Search Console (a Restricted user can read reports but can't submit the sitemap). Until
    then, both are in `waiting_on_owner`.
 
+Since about May 2026 Google's consoles refuse robot accounts created after a cutoff: Search
+Console says *email not found*, and Analytics says the email *doesn't match a Google Account*.
+Robots made before the cutoff still work. For Search Console, `addison robot-owner` gets round it.
+It borrows the robot with the Site Verification scope, asks Google for the robot's own
+`google-site-verification` TXT value, adds that record through Cloudflare the way `addison dns`
+does, verifies the domain, and adds the `sc-domain:` property to the robot's Search Console list.
+It needs the Site Verification API on in `google_cloud_project`, a domain property, and both
+`GOOGLE_ADC` and `CLOUDFLARE_API_TOKEN`. The robot becomes an owner, so removing its TXT record
+takes its access away. Analytics has no workaround here yet: the Viewer grant stays in
+`waiting_on_owner` (see [chrome-setup.md](chrome-setup.md#the-robot-account-can-read-it)).
+
 The owner has to pick the Google account that has the Token Creator role; any other account gets
 `iam.serviceAccounts.getAccessToken` denied when the robot's token is asked for.
 

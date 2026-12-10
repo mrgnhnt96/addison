@@ -14,7 +14,7 @@ First site it serves: The Alleyway (thealleyway.info).
 - [reference/link-tags.md](reference/link-tags.md): how links are tagged, short links and saved sources
 - [reference/listing-pack.md](reference/listing-pack.md): the one text-and-photo pack every business listing copies
 - [reference/ai-check.md](reference/ai-check.md): the monthly check of which businesses AI assistants name
-- [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`, `report`, `ai-check`), for the work that repeats
+- [cli/](cli/): the `addison` CLI (`init`, `check`, `audit`, `dns`, `ping`, `report`, `ai-check`, `robot-owner`), for the work that repeats
 
 ```sh
 cargo install --path cli
@@ -26,6 +26,8 @@ addison audit --dir <website-repo>
 midna secret exec CLOUDFLARE_API_TOKEN -- addison dns --dir . --token google-site-verification=…
 midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- addison ping --dir .
 midna secret exec GOOGLE_ADC -- addison report --dir .
+# only if Search Console refuses to add the robot account
+midna secret exec GOOGLE_ADC,CLOUDFLARE_API_TOKEN -- addison robot-owner --dir .
 
 # monthly, while asking the assistants in Chrome
 addison ai-check status --dir <website-repo>

@@ -8,6 +8,7 @@ mod init;
 mod job;
 mod ping;
 mod report;
+mod robot;
 mod secrets;
 mod site_file;
 
@@ -48,6 +49,10 @@ enum Command {
     /// for the site's questions and which pages they cite, one file a month in
     /// docs/marketing/ai-check/. Nothing here reaches the web
     AiCheck(ai_check::Args),
+    /// Make the site's robot account an owner of the Search Console domain property, for when
+    /// Search Console refuses to add it: it verifies the domain with its own TXT record. Safe to
+    /// re-run. Run under `midna secret exec GOOGLE_ADC,CLOUDFLARE_API_TOKEN -- …` in the website repo
+    RobotOwner(robot::Args),
 }
 
 fn main() -> ExitCode {
@@ -59,6 +64,7 @@ fn main() -> ExitCode {
         Command::Ping(args) => ping::run(args),
         Command::Report(args) => report::run(args),
         Command::AiCheck(args) => ai_check::run(args),
+        Command::RobotOwner(args) => robot::run(args),
     };
     ExitCode::from(code)
 }

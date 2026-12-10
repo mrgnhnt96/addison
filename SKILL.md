@@ -88,6 +88,11 @@ Wording and page checks go to beedle's reviewer; don't repeat them.
 - In Chrome: the analytics property, its web stream, the key event (`generate_lead` for a
   booking request, `sign_up` for a product) and channel groups for printed codes and AI
   assistants. Fill `analytics` in the site file.
+- Give the robot account Viewer on the property, so the weekly report can read it. If the console
+  refuses the robot's email (*doesn't match a Google Account*, Google's bug for new robot
+  accounts), the owner grants it through the Analytics Admin API in Google's API Explorer instead,
+  with the owner's OK and their sign-in. Steps:
+  [reference/chrome-setup.md](reference/chrome-setup.md#the-robot-account-can-read-it).
 - In the website's code: the tag on public pages with ad storage and personalisation off, the
   short links under `/go/`, and the first source saved with each booking or sign-up. Tags follow
   [reference/link-tags.md](reference/link-tags.md).

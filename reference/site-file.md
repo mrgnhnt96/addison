@@ -153,8 +153,9 @@ It borrows the robot with the Site Verification scope, asks Google for the robot
 does, verifies the domain, and adds the `sc-domain:` property to the robot's Search Console list.
 It needs the Site Verification API on in `google_cloud_project`, a domain property, and both
 `GOOGLE_ADC` and `CLOUDFLARE_API_TOKEN`. The robot becomes an owner, so removing its TXT record
-takes its access away. Analytics has no workaround here yet: the Viewer grant stays in
-`waiting_on_owner` (see [chrome-setup.md](chrome-setup.md#the-robot-account-can-read-it)).
+takes its access away. For Analytics, the owner grants the robot
+Viewer through the Analytics Admin API's `accessBindings.create` in Google's API Explorer, signed in
+as themselves (steps in [chrome-setup.md](chrome-setup.md#the-robot-account-can-read-it)).
 
 The owner has to pick the Google account that has the Token Creator role; any other account gets
 `iam.serviceAccounts.getAccessToken` denied when the robot's token is asked for.

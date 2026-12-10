@@ -142,9 +142,17 @@ report.
 
 If the email turns red with *This email doesn't match a Google Account*, the robot was created
 after Google started refusing new robot accounts in the console (since about May 2026; see the
-site file reference). Leave it on `waiting_on_owner` and retry later. One reported way past it,
-not yet tried here: the owner adds the robot as Viewer through the Analytics Admin API's
-`accessBindings.create` in Google's API Explorer, signed in as themselves.
+site file reference). Grant it through the Analytics Admin API instead, in Google's API Explorer:
+
+1. Open the reference page for `properties.accessBindings.create` (Admin API, v1alpha) and its
+   **Try it!** panel.
+2. **parent**: `properties/<analytics.property>`. **Request body**:
+   `{"user": "<robot_account>", "roles": ["predefinedRoles/viewer"]}`. The body editor adds
+   closing brackets itself: check it reads as valid JSON before going on.
+3. **The owner's OK**, then **Execute**. Google opens a separate sign-in window that Claude can't
+   see: the owner picks their account and allows the Explorer to manage Analytics users.
+4. A *200* with the new access binding means it worked. `addison report` then shows
+   `analytics: ok`.
 
 ### Check
 

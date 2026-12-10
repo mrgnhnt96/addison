@@ -140,6 +140,12 @@ report.
    inbox). **The owner's OK**, then **Add**.
 3. Take "Add the robot as Viewer on analytics" off `waiting_on_owner`.
 
+If the email turns red with *This email doesn't match a Google Account*, the robot was created
+after Google started refusing new robot accounts in the console (since about May 2026; see the
+site file reference). Leave it on `waiting_on_owner` and retry later. One reported way past it,
+not yet tried here: the owner adds the robot as Viewer through the Analytics Admin API's
+`accessBindings.create` in Google's API Explorer, signed in as themselves.
+
 ### Check
 
 - `addison check --dir .` has no errors, and `analytics` isn't on the pending list.
@@ -174,6 +180,20 @@ property: it covers `www.` and every page under the domain.
 6. If the site file's `robot_account` is set (not `TODO`): **Settings**, **Users and permissions**, **Add
    user**, the robot's email, permission **Full** (a Restricted user can't submit sitemaps).
    **The owner's OK**, then **Add**. Take it off `waiting_on_owner`.
+
+   If it fails with *Failed to add user: email not found*, the console is refusing a new robot
+   account (see the site file reference). Make the robot an owner from the terminal instead: it
+   verifies the domain with a TXT record of its own. Turn on the **Site Verification API** in the
+   site's Cloud project first (APIs & Services, Library). It adds a record on the live domain, so
+   show the owner the dry run and wait for their OK:
+
+   ```sh
+   midna secret exec GOOGLE_ADC,CLOUDFLARE_API_TOKEN -- addison robot-owner --dir . --dry-run
+   ```
+
+   Then run it without `--dry-run`. If Google can't see the new record yet, it says so: run it
+   again a few minutes later. The robot ends up an **owner** rather than a Full user, and keeps
+   that only while its TXT record stays on the domain.
 7. Submit the sitemap with the CLI rather than in the console, so later releases do the same:
 
    ```sh

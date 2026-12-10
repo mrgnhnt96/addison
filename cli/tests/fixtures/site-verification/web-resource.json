@@ -1,0 +1,11 @@
+{
+  "id": "dns%3A%2F%2Fthealleyway.info",
+  "site": {
+    "type": "INET_DOMAIN",
+    "identifier": "thealleyway.info"
+  },
+  "owners": [
+    "addison@alleyway-site.iam.gserviceaccount.com",
+    "owner@example.com"
+  ]
+}

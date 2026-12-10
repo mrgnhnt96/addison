@@ -104,6 +104,10 @@ to that project. Each says what it would do with `--dry-run` first.
   the owner the `--dry-run` and wait for their OK. Rerunning it changes nothing once the record
   is there. Press Verify in Chrome, set `search_console`, and import the site into Bing
   Webmaster Tools (`bing.imported`).
+- If Search Console won't add the robot account (*email not found*, Google's bug for new robot
+  accounts), `midna secret exec GOOGLE_ADC,CLOUDFLARE_API_TOKEN -- addison robot-owner --dir .`
+  makes it an owner through its own TXT record. It changes the live domain: `--dry-run` and
+  the owner's OK first.
 - After every release, `midna secret exec GOOGLE_ADC,INDEXNOW_KEY -- addison ping --dir .`
   submits the sitemap to Search Console as the robot account and sends IndexNow (Bing and the
   engines that share its notices) the addresses that are new, changed or gone since the last
